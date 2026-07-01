@@ -1,0 +1,135 @@
+# ==========================================
+# 山推无人铲运机 · 全局节点配置
+# ==========================================
+mode: headless  # 默认全局为后台静默运行，想弹窗的节点单独设 mode: headed
+
+# ========================================================
+# 【永远在线组】(建议由系统/开机脚本启动，Supervisor 不会去 kill 它们)
+# ========================================================
+always_on:
+  - name: can_bridge
+    description: "CAN 总线桥接"
+  - name: can_parsing
+    description: "CAN 报文解析"
+  - name: shuchuan
+    description: "数传主节点"
+  - name: pub_merge
+    description: "数据合并"
+  - name: zuocang
+    description: "左舱数据"
+
+# ========================================================
+# 【作业切换组】(受 /onekey/toggle 控制，可一键重启的节点)
+# ========================================================
+toggle:
+  # ------------------------------------
+  # 感知层：雷达驱动与点云融合 (192.168.1.124 主机环境)
+  # ------------------------------------
+  - name: lidar_left_right
+    cmd: "export ROS_MASTER_URI=http://192.168.1.124:11311 && export ROS_IP=192.168.1.124 && source devel/setup.bash && roslaunch livox_ros_driver2 msg_MID360_left_right.launch"
+    workdir: "/home/nvidia/shantui/driver/mid360_driver"
+    stop_keyword: "msg_MID360_left_right.launch"
+    node_name: "TODO_FILL"
+    delay: 5
+
+  - name: lidar_back
+    cmd: "export ROS_MASTER_URI=http://192.168.1.124:11311 && export ROS_IP=192.168.1.124 && source devel/setup.bash && roslaunch livox_ros_driver2 msg_MID360_back.launch"
+    workdir: "/home/nvidia/shantui/driver/mid360_driver"
+    stop_keyword: "msg_MID360_back.launch"
+    node_name: "TODO_FILL"
+    delay: 5
+
+  - name: lidar_avia
+    cmd: "export ROS_MASTER_URI=http://192.168.1.124:11311 && export ROS_IP=192.168.1.124 && source devel/setup.bash && roslaunch livox_ros_driver livox_lidar.launch"
+    workdir: "/home/nvidia/shantui/driver/avia_driver"
+    stop_keyword: "livox_lidar.launch"
+    node_name: "TODO_FILL"
+    delay: 3
+
+  - name: fusion_pointcloud
+    cmd: "export ROS_MASTER_URI=http://192.168.1.124:11311 && export ROS_IP=192.168.1.124 && source devel/setup.bash && roslaunch fusion_pointclouds fusion_pointclouds.launch"
+    workdir: "/home/nvidia/shantui/driver/fusion_pointcloud"
+    stop_keyword: "fusion_pointclouds.launch"
+    node_name: "TODO_FILL"
+    delay: 3
+
+  - name: localization
+    cmd: "export ROS_MASTER_URI=http://192.168.1.124:11311 && export ROS_IP=192.168.1.124 && source devel/setup.bash && roslaunch fast_lio_localization_qn run.launch"
+    workdir: "/home/nvidia/shantui/slam/FAST-LIO-Localization-QN"
+    stop_keyword: "fast_lio_localization_qn"
+    node_name: "TODO_FILL"
+    delay: 3
+
+  # ------------------------------------
+  # 规划与控制层
+  # ------------------------------------
+  - name: nav_du
+    cmd: "./go_chao.sh"
+    workdir: "/home/nvidia/du_ws/fk_st_jhzx/articulated-vehicle-nav"
+    stop_keyword: "go_chao.sh"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  - name: planning_chao
+    cmd: "source setup.bash && roslaunch center_articulation_planner_legacy center_articulation_planner_sim.launch"
+    workdir: "/home/nvidia/articulated_vehicle_sim_du/articulated-navi-ros/devel"
+    stop_keyword: "center_articulation_planner"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  - name: planning_li
+    cmd: "source setup.bash && roslaunch hybrid_a_star run_hybrid_a_star_on_car.launch"
+    workdir: "/home/nvidia/articulated_vehicle_sim_du/articulated-navi-ros/devel"
+    stop_keyword: "run_hybrid_a_star_on_car"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  - name: behavior_tree_guo
+    cmd: "source setup.bash && roslaunch autonomous_loader_bt autonomous_loader_bt.launch"
+    workdir: "/home/wh/shantui/behaviorTreev4_ws1/behaviorTreev4_ws/devel"
+    stop_keyword: "autonomous_loader_bt.launch"
+    node_name: "/autonomous_loader_bt_node"
+    mode: headed   # 核心调试节点，保留弹窗
+    delay: 1
+
+  - name: obstacle_avoider
+    cmd: "source setup.bash && roslaunch obstacle_avoider avoider.launch"
+    workdir: "/home/nvidia/ttttest/behaviorTreev4_ws/devel"
+    stop_keyword: "avoider.launch"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  # ------------------------------------
+  # 作业动作层 (Action/铲运/堆垛)
+  # ------------------------------------
+  - name: action
+    cmd: "source ./devel/setup.bash && roslaunch action action.launch"
+    workdir: "/home/nvidia/shantui/action_ws"
+    stop_keyword: "action.launch"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  - name: spading
+    cmd: "source ./devel/setup.bash && roslaunch spading spading.launch"
+    workdir: "/home/nvidia/shantui/spading_ws"
+    stop_keyword: "spading.launch"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  - name: pile
+    cmd: "source ./devel/setup.bash && roslaunch pile pile.launch"
+    workdir: "/home/nvidia/shantui/pile_ws"
+    stop_keyword: "pile.launch"
+    node_name: "TODO_FILL"
+    delay: 1
+
+  # ------------------------------------
+  # 辅助可视化层
+  # ------------------------------------
+  - name: rviz_tiaoshi
+    cmd: "rviz -d tiaoshi.rviz"
+    workdir: "/home/nvidia/shantui"
+    stop_keyword: "tiaoshi.rviz"
+    node_name: "/rviz"
+    mode: headed   # Rviz 需要界面，强制弹窗模式
+    delay: 1

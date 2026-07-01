@@ -1,0 +1,41 @@
+# ====================
+# 仓库内容:
+#  - README.md
+#  - src/launch_manager/
+# 其余全部 ROS 工作空间的杂项一律排除, 不进 git.
+# ====================
+
+# catkin / ROS 编译产物
+build/
+devel/
+.catkin_tools/
+.catkin_workspace
+setup.sh                # 是软链接, 别 commit
+
+# 日志
+logs/
+
+# 顶层脚本目录 (不属于任何 ROS 包)
+scripts/
+
+# 文档目录 (不属于本仓库)
+docs/
+
+# 编辑器
+.vscode/
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# zip 备份
+src/launch_manager.zip
+
+# 同工作空间下的其它包 (本仓库只装 launch_manager)
+src/CMakeLists.txt      # 是指向 /opt/ros/.../toplevel.cmake 的软链接
+src/diagnostic_system/
+src/test_module/
+
+# 备份文件
+*.bak

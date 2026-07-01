@@ -1,0 +1,107 @@
+# Launch Manager Configuration
+# All launch module configuration
+
+# Global Settings
+global:
+  # Launch interval (milliseconds)
+  launch_interval_ms: 500
+  # Delay before launching other modules after monitor (seconds)
+  monitor_delay_sec: 5
+
+# Launch Module List
+launches:
+  # ===========================================
+  # Perception Modules
+  # ===========================================
+  - name: "Perception-lidar-left-right"
+    workspace: "/home/nvidia/shantui/driver/mid360_driver"
+    launch_file: "livox_ros_driver2 msg_MID360_left_right.launch"
+    description: "Front lidar driver"
+
+  - name: "Perception-lidar-back"
+    workspace: "/home/nvidia/shantui/driver/mid360_driver"
+    launch_file: "livox_ros_driver2 msg_MID360_back.launch"
+    description: "Rear lidar driver"
+
+  - name: "Perception-lidar-avia"
+    workspace: "/home/nvidia/shantui/driver/avia_driver"
+    launch_file: "livox_ros_driver livox_lidar.launch"
+    description: "AVIA lidar driver"
+
+  - name: "Perception-pointcloud-fusion"
+    workspace: "/home/nvidia/shantui/driver/fusion_pointcloud"
+    launch_file: "fusion_pointclouds fusion_pointclouds.launch"
+    description: "Pointcloud fusion"
+
+  - name: "Perception-localization"
+    workspace: "/home/nvidia/shantui/slam/FAST-LIO-Localization-QN"
+    launch_file: "fast_lio_localization_qn run.launch"
+    description: "FAST-LIO localization"
+
+  # ===========================================
+  # Planning Modules
+  # ===========================================
+  - name: "Planning-center-planner"
+    workspace: "/home/nvidia/articulated_vehicle_sim_du/articulated-navi-ros/devel"
+    launch_file: "center_articulation_planner_legacy center_articulation_planner_sim.launch"
+    description: "Center planner simulation"
+
+  # ===========================================
+  # Control Modules
+  # ===========================================
+  - name: "Control-hybrid-astar"
+    workspace: "/home/nvidia/articulated_vehicle_sim_du/articulated-navi-ros/devel"
+    launch_file: "hybrid_a_star run_hybrid_a_star_on_car.launch"
+    description: "Hybrid A* path planning"
+
+  - name: "Control-behavior-tree"
+    workspace: "/home/nvidia/ttttest/behaviorTreev4_ws/devel"
+    launch_file: "autonomous_loader_bt autonomous_loader_bt.launch"
+    description: "Behavior tree autonomous loading"
+
+  # ===========================================
+  # Diagnostic System
+  # ===========================================
+  - name: "Diagnostic-system-monitor"
+    workspace: "/home/wh/shantui/onekey_start"
+    launch_file: "diagnostic_system start_monitor.launch"
+    description: "System monitor diagnostics"
+
+  # ===========================================
+  # Operation Modules
+  # ===========================================
+  - name: "Operation-spading"
+    workspace: "/home/nvidia/shantui/spading_ws"
+    launch_file: "spading spading.launch"
+    description: "Spading operation"
+
+  - name: "Operation-pile"
+    workspace: "/home/nvidia/shantui/pile_ws"
+    launch_file: "pile pile.launch"
+    description: "Pile operation"
+
+  - name: "Operation-action"
+    workspace: "/home/nvidia/shantui/action_ws"
+    launch_file: "action action.launch"
+    description: "Action control"
+
+# ===========================================
+# CAN Communication
+# ===========================================
+  - name: "CAN-bridge"
+    workspace: "/home/nvidia/du_ws/fk_st_jhzx"
+    launch_file: "can_bridge can_bridge.launch"
+    description: "CAN bridge communication"
+    requires_can_init: true
+
+  - name: "CAN-parsing"
+    workspace: "/home/nvidia/du_ws/fk_st_jhzx"
+    launch_file: "can_parsing can_parsing_with_socketcan.launch"
+    description: "CAN message parsing"
+    requires_can_init: true
+
+  - name: "Path-planning-tracking"
+    workspace: "/home/nvidia/du_ws/fk_st_jhzx"
+    launch_file: "go go_chao.launch"
+    description: "Path planning and tracking"
+    requires_can_init: true

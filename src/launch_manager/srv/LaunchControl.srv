@@ -1,0 +1,8 @@
+# 请求消息
+string command     # 命令: "start" / "stop" / "status"
+
+---
+# 响应消息
+bool running       # 当前是否正在运行
+string message     # 返回的状态信息
+string[] processes # 当前运行的进程列表

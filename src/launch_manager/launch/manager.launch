@@ -1,0 +1,18 @@
+<launch>
+    <!-- Launch Manager - manages multiple launch files -->
+
+    <!-- Load config from YAML to ROS parameter server -->
+    <rosparam command="load"
+              file="$(find launch_manager)/config/launch_config.yaml"
+              ns="launch_manager"/>
+
+    <!-- Server node -->
+    <node name="launch_manager_node"
+          pkg="launch_manager"
+          type="launch_manager_node"
+          output="screen">
+        <param name="monitor_delay_sec" value="5"/>
+    </node>
+
+
+</launch>

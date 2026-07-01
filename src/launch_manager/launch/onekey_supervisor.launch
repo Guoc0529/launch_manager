@@ -1,0 +1,29 @@
+<launch>
+    <!--
+      onekey_supervisor.launch
+      一键启停 supervisor 的 ROS launch 入口。
+
+      用法:
+        roslaunch launch_manager onekey_supervisor.launch
+        roslaunch launch_manager onekey_supervisor.launch mode:=headed
+        roslaunch launch_manager onekey_supervisor.launch mode:=headless
+        roslaunch launch_manager onekey_supervisor.launch config:=/abs/path/nodes.yaml
+    -->
+
+    <!-- mode: headless (默认) | headed -->
+    <arg name="mode"   default="headed" doc="headless=后台跑写日志; headed=弹终端"/>
+    <!-- 允许外部覆盖配置文件 (默认走 package 内 config/nodes.yaml) -->
+    <arg name="config" default="$(find launch_manager)/config/nodes.yaml"
+         doc="节点配置文件绝对路径"/>
+
+    <!-- supervisor 节点: 传私有参数 _mode / _config_path -->
+    <node name="onekey_supervisor"
+          pkg="launch_manager"
+          type="onekey_supervisor.py"
+          output="screen">
+
+        <param name="mode"        value="$(arg mode)"/>
+        <param name="config_path" value="$(arg config)"/>
+    </node>
+
+</launch>
